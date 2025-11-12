@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puzzle PNG</title>
+  <style>
+    /* Conteneur du puzzle avec une grille */
+    #puzzle-container {
+      display: grid;
+      grid-template-columns: repeat(4, 100px); /* 4 colonnes pour un puzzle 4x4 */
+      grid-template-rows: repeat(4, 100px); /* 4 lignes pour un puzzle 4x4 */
+      gap: 5px;
+      width: 450px;
+      height: 450px;
+      margin: 20px auto;
+    }
+
+    /* Style pour chaque pièce du puzzle */
+    .puzzle-piece {
+      width: 100px;
+      height: 100px;
+      background-size: 400px 400px; /* Taille de l'image originale */
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .puzzle-piece:hover {
+      transform: scale(1.1); /* Effet de survol pour l'interactivité */
+    }
+  </style>
+</head>
+<body>
+  <h1>Puzzle PNG</h1>
+  <div id="puzzle-container"></div>
+
+  <script>
+    const imagePath = 'image.png'; // Remplace par le chemin de ton PNG
+    const rows = 4; // Nombre de lignes du puzzle
+    const cols = 4; // Nombre de colonnes du puzzle
+    const puzzleContainer = document.getElementById('puzzle-container');
+
+    // Fonction pour créer les pièces du puzzle
+    function createPuzzle() {
+      const pieceWidth = 400 / cols; // Largeur de chaque pièce
+      const pieceHeight = 400 / rows; // Hauteur de chaque pièce
+
+      // Création des pièces du puzzle
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const piece = document.createElement('div');
+          piece.classList.add('puzzle-piece');
+          piece.style.backgroundImage = `url(${imagePath})`;
+          piece.style.backgroundPosition = `-${col * pieceWidth}px -${row * pieceHeight}px`;
+
+          piece.setAttribute('data-row', row);
+          piece.setAttribute('data-col', col);
+
+          // Logique de gestion du clic sur une pièce (optionnel)
+          piece.addEventListener('click', () => {
+            alert(`Piece at Row: ${row}, Column: ${col}`);
+            // Ajouter ici une logique pour déplacer les pièces ou résoudre le puzzle
+          });
+
+          puzzleContainer.appendChild(piece);
+        }
+      }
+    }
+
+    createPuzzle(); // Appel de la fonction pour générer le puzzle
+  </script>
+</body>
+</html>
